@@ -21,7 +21,55 @@
         <p-inputNumber id="ticketPrice" formControlName="ticketPrice" mode="currency" currency="ILS"
           locale="he-IL"></p-inputNumber>
       </div>
-      <!-- להוסיף בחירת מתנה, תורם וקטגוריה -->
+      <div class="flex flex-column gap-2">
+    <label for="donor" class="font-bold text-800">Donor</label>
+    <p-dropdown 
+        [options]="donorsList()" 
+        formControlName="donorId" 
+        optionLabel="name" 
+        optionValue="id" 
+        placeholder="Select a Donor"
+        styleClass="w-full"
+        [filter]="true" 
+        filterBy="name">
+    </p-dropdown>
+    
+    @if (giftForm.get('donorId')?.invalid && giftForm.get('donorId')?.touched) {
+        <small class="p-error">Please select a donor</small>
+    }
+</div>
+      <div class="flex flex-column gap-2">
+    <label for="category" class="font-bold text-800">Category</label>
+    <p-dropdown 
+        [options]="categoriesList()" 
+        formControlName="categoryId" 
+        optionLabel="name" 
+        optionValue="id" 
+        placeholder="Select a Category"
+        styleClass="w-full"
+        [filter]="true" 
+        filterBy="name">
+    </p-dropdown>
+    
+    @if (giftForm.get('categoryId')?.invalid && giftForm.get('categoryId')?.touched) {
+        <small class="p-error">Please select a category</small>
+    }
+</div>
+       <div class="flex flex-column gap-2 mb-3">
+    <label class="font-bold">Gift Image</label>
+    
+    <img [src]="'https://localhost:7101/' + giftForm.get('imagePath')?.value" 
+         *ngIf="giftForm.get('imagePath')?.value"
+         class="w-10rem border-round shadow-2 mb-2">
+
+    <input type="file" #fileInput (change)="onFileSelected($event)" hidden accept="image/*">
+    <p-button label="Upload New Image" icon="pi pi-upload" 
+              styleClass="p-button-outlined p-button-sm"
+              (onClick)="fileInput.click()">
+    </p-button>
+    
+    <small *ngIf="selectedFile" class="text-green-600">Selected: {{ selectedFile.name }}</small>
+</div>
 
       <div class="mt-4 flex gap-2">
         <button pButton type="submit" label="Save Changes" icon="pi pi-check" class="p-button-primary flex-grow-1"
